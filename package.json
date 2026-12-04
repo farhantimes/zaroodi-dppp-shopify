@@ -1,0 +1,25 @@
+{
+  "name": "dppp-shopify-app",
+  "version": "1.6.0",
+  "private": true,
+  "description": "Shopify App port of Deposit & Partial Payment Plan (Partial Deposit, Extra COD Fee Mode A/B, Full Payment Discount, Per-Mode Payment Gateway Disabler, and India-Only IN Enforcement).",
+  "workspaces": [
+    "web",
+    "extensions/*"
+  ],
+  "scripts": {
+    "dev": "shopify app dev",
+    "deploy": "shopify app deploy",
+    "start": "node web/index.js",
+    "test": "node tests/calculator.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@shopify/cli": "^5.2.0"
+  }
+}
