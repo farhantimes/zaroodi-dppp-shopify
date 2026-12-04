@@ -1,0 +1,6 @@
+name = "dppp-web"
+roles = ["frontend", "backend"]
+webhooks_path = "/api/webhooks/orders"
+
+[commands]
+dev = "node index.js"

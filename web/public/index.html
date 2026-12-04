@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deposit, COD &amp; Full Payment Discount — Shopify App Settings (v1.6.0)</title>
+  <style>
+    :root {
+      --bg: #f6f6f7;
+      --card: #ffffff;
+      --border: #e1e3e5;
+      --text: #202223;
+      --muted: #6d7175;
+      --primary: #008060;
+      --primary-hover: #006e52;
+      --pill-green: #00b853;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .container { max-width: 920px; margin: 0 auto; }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    h1 { margin: 0; font-size: 20px; font-weight: 700; }
+    .badge-in {
+      background: #e3f1df;
+      color: #005e46;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 16px;
+      font-weight: 700;
+      border-bottom: 1px solid #f1f2f3;
+      padding-bottom: 10px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 13px; }
+    .field input[type="text"],
+    .field input[type="number"],
+    .field select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #c9cccf;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .gateway-box {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .preview-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+    .preview-row { display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .preview-pill {
+      display: inline-block;
+      background: var(--pill-green);
+      color: #052e16;
+      border: 1.5px solid #111827;
+      border-radius: 999px;
+      padding: 2px 18px;
+      font-family: Georgia, serif;
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+    .btn-save {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-save:hover { background: var(--primary-hover); }
+    .toast {
+      display: none;
+      background: #008060;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>Deposit, COD &amp; Full Payment Discount</h1>
+        <span class="badge-in">India-Only (IN) Country Restriction Active</span>
+      </div>
+      <div id="saveToast" class="toast">Settings saved!</div>
+    </div>
+
+    <form id="settingsForm">
+      <!-- 1. General & Deposit -->
+      <div class="card">
+        <h2>1. Deposit &amp; Checkout Behaviour (India Only — IN)</h2>
+        <label class="checkbox-row">
+          <input type="checkbox" id="enableDeposits" />
+          <span><strong>Enable Partial Deposit &amp; Full Payment Selector</strong> (Operates strictly when customer billing/shipping country is India <code>IN</code>)</span>
+        </label>
+        <div class="grid">
+          <div class="field">
+            <label for="defaultSelection">Default Selected Option</label>
+            <select id="defaultSelection">
+              <option value="installment">Deposit / Pay Today</option>
+              <option value="full">Full Online Payment (Recommended)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="depositCalcType">Deposit Calculation Type</label>
+            <select id="depositCalcType">
+              <option value="fixed">Fixed Amount (₹)</option>
+              <option value="percentage">Percentage (%)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="depositCalcValue">Global Default Deposit Amount</label>
+            <input type="number" step="0.01" min="0" id="depositCalcValue" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Extra COD Fee Mode A / Mode B -->
+      <div class="card">
+        <h2>2. Extra Cash on Delivery (COD) Fee (Mode A &amp; Mode B)</h2>
+        <label class="checkbox-row">
+          <input type="checkbox" id="enableCodCharge" />
+          <span><strong>Enable Extra COD Fee</strong> when customer selects the Deposit option (No COD fee on Full Online Payment)</span>
+        </label>
+        <div class="grid">
+          <div class="field">
+            <label for="codChargeAmount">Extra COD Fee Amount (₹)</label>
+            <input type="number" step="0.01" min="0" id="codChargeAmount" />
+          </div>
+          <div class="field">
+            <label for="codChargeCollection">COD Fee Collection Mode</label>
+            <select id="codChargeCollection">
+              <option value="with_deposit">Mode A: With Deposit Amount (Pay Now = Deposit + COD Fee)</option>
+              <option value="with_rest">Mode B: With Due Amount at Delivery</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Full Payment Discount -->
+      <div class="card">
+        <h2>3. Full Payment Discount</h2>
+        <label class="checkbox-row">
+          <input type="checkbox" id="enableFullPaymentDiscount" />
+          <span><strong>Enable Full-Payment Discount</strong> (Displays centered floating pill badge on Full Online Payment card)</span>
+        </label>
+        <div class="grid">
+          <div class="field">
+            <label for="fullDiscountType">Discount Type</label>
+            <select id="fullDiscountType">
+              <option value="percentage">Percentage (%)</option>
+              <option value="fixed">Fixed Amount (₹)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fullDiscountValue">Discount Value</label>
+            <input type="number" step="0.01" min="0" id="fullDiscountValue" />
+          </div>
+          <div class="field">
+            <label for="rowFullDiscountLabel">Order Summary Discount Label</label>
+            <input type="text" id="rowFullDiscountLabel" />
+          </div>
+          <div class="field">
+            <label for="fullDiscountBadgeTpl">Floating Pill Badge Text</label>
+            <input type="text" id="fullDiscountBadgeTpl" placeholder="More {discount} Off" />
+          </div>
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="fullDiscountExcludeSaleItems" />
+          <span>Exclude on-sale products from Full-Payment Discount</span>
+        </label>
+
+        <div class="preview-box">
+          <div style="font-weight:700;margin-bottom:6px;">Live Preview (Sample Order: ₹599.00)</div>
+          <div class="preview-row"><span>Subtotal:</span><strong>₹599.00</strong></div>
+          <div class="preview-row" style="color:#16a34a;"><span id="prevLabel">Full Payment Discount:</span><strong id="prevDisc">-₹0.00</strong></div>
+          <div class="preview-row" style="border-top:1px solid #cbd5e1;padding-top:6px;margin-top:4px;"><span>Total Payable (Full Payment):</span><strong id="prevTotal">₹599.00</strong></div>
+          <div style="margin-top:8px;">Floating Badge: <span id="prevPill" class="preview-pill">More 5% Off</span> <span id="prevHidden" style="color:#6d7175;display:none;">Hidden (Disabled)</span></div>
+        </div>
+      </div>
+
+      <!-- 4. Disable Payment Gateways by Payment Option -->
+      <div class="card">
+        <h2>4. Disable Payment Gateways by Payment Option (Deposit vs. Full Payment)</h2>
+        <p style="color:var(--muted);margin-top:0;">Enforced in checkout via the <code>dppp-payment-customization</code> Shopify Function (e.g., disable PhonePe on Deposit so Razorpay is used, and disable Razorpay on Full Payment so PhonePe is used).</p>
+        <div class="grid">
+          <div class="gateway-box">
+            <strong>Disable on Deposit / Partial Payment:</strong>
+            <div id="depGateways" style="margin-top:8px;">
+              <label class="checkbox-row"><input type="checkbox" value="phonepe" /> PhonePe</label>
+              <label class="checkbox-row"><input type="checkbox" value="razorpay" /> Razorpay</label>
+              <label class="checkbox-row"><input type="checkbox" value="cashfree" /> Cashfree</label>
+              <label class="checkbox-row"><input type="checkbox" value="payu" /> PayU</label>
+              <label class="checkbox-row"><input type="checkbox" value="cod" /> Cash on Delivery (COD)</label>
+            </div>
+            <div class="field" style="margin-top:8px;">
+              <label for="disabledGatewaysOnDepositExtra">Extra Gateway Names/IDs (comma-separated)</label>
+              <input type="text" id="disabledGatewaysOnDepositExtra" placeholder="e.g. phonepe, shopify_payments" />
+            </div>
+          </div>
+          <div class="gateway-box">
+            <strong>Disable on Full Online Payment:</strong>
+            <div id="fullGateways" style="margin-top:8px;">
+              <label class="checkbox-row"><input type="checkbox" value="phonepe" /> PhonePe</label>
+              <label class="checkbox-row"><input type="checkbox" value="razorpay" /> Razorpay</label>
+              <label class="checkbox-row"><input type="checkbox" value="cashfree" /> Cashfree</label>
+              <label class="checkbox-row"><input type="checkbox" value="payu" /> PayU</label>
+              <label class="checkbox-row"><input type="checkbox" value="cod" /> Cash on Delivery (COD)</label>
+            </div>
+            <div class="field" style="margin-top:8px;">
+              <label for="disabledGatewaysOnFullExtra">Extra Gateway Names/IDs (comma-separated)</label>
+              <input type="text" id="disabledGatewaysOnFullExtra" placeholder="e.g. razorpay, cod" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-save">Save Settings</button>
+    </form>
+  </div>
+
+  <script>
+    function updatePreview() {
+      const enabled = document.getElementById('enableFullPaymentDiscount').checked;
+      const type = document.getElementById('fullDiscountType').value;
+      const val = parseFloat(document.getElementById('fullDiscountValue').value) || 0;
+      const label = document.getElementById('rowFullDiscountLabel').value || 'Full Payment Discount';
+      const tpl = document.getElementById('fullDiscountBadgeTpl').value || 'More {discount} Off';
+      const sample = 599;
+      let disc = 0;
+      let disp = '';
+      if (enabled && val > 0) {
+        if (type === 'percentage') {
+          const pct = Math.min(100, val);
+          disc = Math.round(sample * pct) / 100;
+          disp = (Math.floor(pct) === pct ? pct.toFixed(0) : pct.toFixed(2)) + '%';
+        } else {
+          disc = Math.min(sample, val);
+          disp = '₹' + (Math.floor(disc) === disc ? disc.toFixed(0) : disc.toFixed(2));
+        }
+      }
+      document.getElementById('prevLabel').textContent = label + ':';
+      document.getElementById('prevDisc').textContent = '-₹' + disc.toFixed(2);
+      document.getElementById('prevTotal').textContent = '₹' + Math.max(0, sample - disc).toFixed(2);
+      const pill = document.getElementById('prevPill');
+      const hidden = document.getElementById('prevHidden');
+      if (enabled && disc > 0) {
+        pill.textContent = tpl.replace('{discount}', disp);
+        pill.style.display = 'inline-block';
+        hidden.style.display = 'none';
+      } else {
+        pill.style.display = 'none';
+        hidden.style.display = 'inline';
+      }
+    }
+
+    async function loadSettings() {
+      const res = await fetch('/api/settings');
+      const json = await res.json();
+      const s = json.settings;
+      document.getElementById('enableDeposits').checked = s.enableDeposits;
+      document.getElementById('defaultSelection').value = s.defaultSelection;
+      document.getElementById('depositCalcType').value = s.depositCalcType;
+      document.getElementById('depositCalcValue').value = s.depositCalcValue;
+      document.getElementById('enableCodCharge').checked = s.enableCodCharge;
+      document.getElementById('codChargeAmount').value = s.codChargeAmount;
+      document.getElementById('codChargeCollection').value = s.codChargeCollection;
+      document.getElementById('enableFullPaymentDiscount').checked = s.enableFullPaymentDiscount;
+      document.getElementById('fullDiscountType').value = s.fullDiscountType;
+      document.getElementById('fullDiscountValue').value = s.fullDiscountValue;
+      document.getElementById('rowFullDiscountLabel').value = s.rowFullDiscountLabel;
+      document.getElementById('fullDiscountBadgeTpl').value = s.fullDiscountBadgeTpl;
+      document.getElementById('fullDiscountExcludeSaleItems').checked = s.fullDiscountExcludeSaleItems;
+      document.getElementById('disabledGatewaysOnDepositExtra').value = s.disabledGatewaysOnDepositExtra || '';
+      document.getElementById('disabledGatewaysOnFullExtra').value = s.disabledGatewaysOnFullExtra || '';
+
+      document.querySelectorAll('#depGateways input[type="checkbox"]').forEach((cb) => {
+        cb.checked = (s.disabledGatewaysOnDeposit || []).includes(cb.value);
+      });
+      document.querySelectorAll('#fullGateways input[type="checkbox"]').forEach((cb) => {
+        cb.checked = (s.disabledGatewaysOnFull || []).includes(cb.value);
+      });
+      updatePreview();
+    }
+
+    document.getElementById('settingsForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const depChecked = Array.from(document.querySelectorAll('#depGateways input:checked')).map((el) => el.value);
+      const fullChecked = Array.from(document.querySelectorAll('#fullGateways input:checked')).map((el) => el.value);
+      const payload = {
+        enableDeposits: document.getElementById('enableDeposits').checked,
+        defaultSelection: document.getElementById('defaultSelection').value,
+        depositCalcType: document.getElementById('depositCalcType').value,
+        depositCalcValue: Number(document.getElementById('depositCalcValue').value),
+        enableCodCharge: document.getElementById('enableCodCharge').checked,
+        codChargeAmount: Number(document.getElementById('codChargeAmount').value),
+        codChargeCollection: document.getElementById('codChargeCollection').value,
+        enableFullPaymentDiscount: document.getElementById('enableFullPaymentDiscount').checked,
+        fullDiscountType: document.getElementById('fullDiscountType').value,
+        fullDiscountValue: Number(document.getElementById('fullDiscountValue').value),
+        rowFullDiscountLabel: document.getElementById('rowFullDiscountLabel').value,
+        fullDiscountBadgeTpl: document.getElementById('fullDiscountBadgeTpl').value,
+        fullDiscountExcludeSaleItems: document.getElementById('fullDiscountExcludeSaleItems').checked,
+        disabledGatewaysOnDeposit: depChecked,
+        disabledGatewaysOnFull: fullChecked,
+        disabledGatewaysOnDepositExtra: document.getElementById('disabledGatewaysOnDepositExtra').value,
+        disabledGatewaysOnFullExtra: document.getElementById('disabledGatewaysOnFullExtra').value
+      };
+      await fetch('/api/settings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const toast = document.getElementById('saveToast');
+      toast.style.display = 'block';
+      setTimeout(() => { toast.style.display = 'none'; }, 2500);
+    });
+
+    ['enableFullPaymentDiscount', 'fullDiscountType', 'fullDiscountValue', 'rowFullDiscountLabel', 'fullDiscountBadgeTpl']
+      .forEach((id) => document.getElementById(id).addEventListener('input', updatePreview));
+
+    loadSettings();
+  </script>
+</body>
+</html>
